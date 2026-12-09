@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  eterd:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eterd
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: D-Bus para los tests
+        run: command -v dbus-daemon || (sudo apt-get update && sudo apt-get install -y dbus)
+      - name: Dependencias
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Tests
+        run: uv run pytest -q
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sintaxis de los scripts de la imagen
+        run: |
+          for f in image/build.sh image/variantes/*/post.sh image/system_files/usr/bin/*; do
+            bash -n "$f" && echo "ok: $f"
+          done

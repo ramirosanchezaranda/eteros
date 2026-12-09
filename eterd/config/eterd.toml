@@ -1,0 +1,18 @@
+# Configuración por defecto de eterd (la imagen la instala en /usr/share/eteros/eterd.toml).
+# Para cambiar algo en tu máquina, copiá solo las claves que quieras a
+# ~/.config/eteros/eterd.toml y reiniciá el agente: systemctl --user restart eterd
+
+[ollama]
+url = "http://127.0.0.1:11434"
+# Fase 0 (VM, sin GPU): un modelo chico que corre bien en CPU.
+modelo = "qwen3:1.7b"
+# qwen3 "piensa" antes de responder; apagado, responde más rápido.
+pensar = false
+timeout_conexion = 5.0
+timeout_lectura = 120.0
+# Solo para desarrollo: permite usar un Ollama de otra máquina (por ejemplo, el de Windows con la GPU).
+permitir_remoto = false
+
+[asistente]
+max_pedidos = 4
+max_caracteres = 20000

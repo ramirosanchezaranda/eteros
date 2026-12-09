@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+**/privado/
+cosign.key
+*.iso
+*.qcow2
+*.raw
+output/
+__pycache__/
+.venv/
+.ruff_cache/
+.pytest_cache/
+node_modules/

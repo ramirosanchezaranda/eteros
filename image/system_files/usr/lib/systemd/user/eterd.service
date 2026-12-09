@@ -1,0 +1,20 @@
+[Unit]
+Description=eterd · agente de IA de eterOS
+Documentation=https://github.com/ramirosanchezaranda/eteros
+
+[Service]
+Type=dbus
+BusName=com.etercore.Eter1
+ExecStart=/usr/bin/eterd
+Restart=on-failure
+RestartSec=3
+Environment=ETERD_LOG=INFO
+# Endurecimiento básico de la Fase 0; el sandbox fuerte llega en la Fase 2.
+NoNewPrivileges=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=default.target

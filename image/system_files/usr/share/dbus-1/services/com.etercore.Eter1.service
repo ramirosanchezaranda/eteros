@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=com.etercore.Eter1
+Exec=/usr/bin/false
+SystemdService=eterd.service

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env)",
+      "Read(./**/cosign.key)",
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)"
+    ],
+    "ask": [
+      "Bash(sudo *)",
+      "Bash(bootc switch *)",
+      "Bash(bootc upgrade *)",
+      "Bash(bootc rollback *)",
+      "Bash(rpm-ostree *)",
+      "Bash(git push *)",
+      "Bash(gh release *)",
+      "Bash(gh secret *)"
+    ]
+  }
+}

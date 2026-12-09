@@ -1,0 +1,29 @@
+# eterOS · imagen del sistema (bootc)
+#
+# El contexto de build es la RAÍZ del repo. En la VM:
+#   sudo podman build --build-arg VARIANT=vm -f image/Containerfile -t localhost/eteros-vm:dev .
+#
+# Variantes: vm (Fase 0, sin NVIDIA). La variante nvidia llega en la Fase 1 con su propio BASE_IMAGE.
+
+ARG BASE_IMAGE=ghcr.io/ublue-os/base-main:44
+
+FROM scratch AS ctx
+COPY image/build.sh image/paquetes.txt /
+COPY image/system_files /system_files
+COPY image/variantes /variantes
+COPY eterd /eterd
+
+FROM ${BASE_IMAGE}
+ARG VARIANT=vm
+
+LABEL org.opencontainers.image.title="eterOS" \
+      org.opencontainers.image.description="Distro Linux con IA integrada (Fedora Atomic)" \
+      org.opencontainers.image.source="https://github.com/ramirosanchezaranda/eteros"
+
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache \
+    --mount=type=cache,dst=/var/log \
+    --mount=type=tmpfs,dst=/tmp \
+    VARIANT="${VARIANT}" bash /ctx/build.sh
+
+RUN bootc container lint

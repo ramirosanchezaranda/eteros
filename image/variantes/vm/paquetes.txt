@@ -1,0 +1,3 @@
+# Variante vm: la VM de pruebas en VMware.
+open-vm-tools            # integración con VMware (apagado prolijo, hora, red)
+openssh-server           # se trabaja en la VM por SSH desde Windows

@@ -1,0 +1,10 @@
+# Clase de riesgo de cada herramienta: "lectura" | "reversible" | "destructiva".
+# Sin entrada acá, eterd no carga la herramienta.
+
+[herramientas]
+# Fase 1:
+# buscar_archivos  = "lectura"
+# mover_archivos   = "reversible"
+# abrir_app        = "reversible"
+# ajustes_sistema  = "reversible"
+# ejecutar_comando = "destructiva"

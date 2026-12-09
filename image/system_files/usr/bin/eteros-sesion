@@ -1,0 +1,17 @@
+#!/usr/bin/bash
+# Arranca la sesión gráfica de eterOS: Hyprland con la config del sistema o la del usuario.
+set -u
+
+CONFIG=/usr/share/eteros/hypr/hyprland.lua
+if [[ -f "${HOME}/.config/eteros/hyprland.lua" ]]; then
+    CONFIG="${HOME}/.config/eteros/hyprland.lua"
+fi
+
+# Distribución de teclado configurada en el sistema (la que elegiste al instalar).
+ETEROS_TECLADO="$(localectl status 2>/dev/null | awk -F': *' '/X11 Layout/ {print $2; exit}')"
+export ETEROS_TECLADO
+
+if command -v start-hyprland >/dev/null 2>&1; then
+    exec start-hyprland -- --config "${CONFIG}"
+fi
+exec Hyprland --config "${CONFIG}"

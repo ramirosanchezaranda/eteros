@@ -1,0 +1,42 @@
+[project]
+name = "eterd"
+version = "0.1.0"
+description = "Agente de IA de eterOS: API D-Bus com.etercore.Eter1 sobre Ollama local"
+readme = "CLAUDE.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dbus-fast>=4.0",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+eterd = "eterd.servicio:main"
+eteros = "eterd.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eterd"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+# Los métodos y señales D-Bus van en PascalCase por convención de la interfaz.
+ignore = ["N802"]

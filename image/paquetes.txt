@@ -1,0 +1,18 @@
+# Paquetes de todas las variantes, uno por línea. Lo propio de cada variante va en
+# image/variantes/<variante>/paquetes.txt. Cada paquete nuevo lleva su porqué en el commit.
+
+# Sesión gráfica
+hyprland                 # compositor (COPR nett00n/hyprland)
+mesa-dri-drivers         # drivers 3D de Mesa (en la VM: vmwgfx)
+greetd                   # pantalla de login
+tuigreet                 # interfaz del login, en modo texto
+foot                     # terminal por defecto; dibuja por CPU
+dejavu-sans-mono-fonts   # fuente monoespaciada para la terminal
+
+# IA local
+ollama                   # servidor de modelos; corre como eteros-ollama.service
+
+# Herramientas
+git
+python3
+python3-pip

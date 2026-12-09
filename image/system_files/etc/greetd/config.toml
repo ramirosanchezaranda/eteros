@@ -1,0 +1,7 @@
+# eterOS · login (greetd + tuigreet)
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --time --remember --asterisks --greeting 'eterOS' --cmd /usr/bin/eteros-sesion"
+user = "greetd"
