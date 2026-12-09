@@ -26,7 +26,7 @@ Agente mínimo:
 - [ ] Modelo chico descargado en la VM con `ollama pull`. <!-- VERIFICAR: tag -->
 
 CI:
-- [x] `.github/workflows/ci.yml`: `ruff` y `pytest` de `eterd` en cada push (2026-12-09: 27 tests en verde en el entorno de desarrollo).
+- [ ] `.github/workflows/ci.yml`: `ruff` y `pytest` de `eterd` en cada push. Escrito; el primer run (2026-12-09) no arrancó porque la cuenta de GitHub tiene un bloqueo de facturación. Los mismos tests pasan en el entorno de desarrollo (27 en verde).
 
 Opcional, cuando quieras publicar la imagen (ADR-0004):
 - [ ] (Ramiro) Par de claves cosign: `cosign.pub` al repo; la privada como secreto de GitHub y en el gestor de contraseñas. Claude Code no la lee.
