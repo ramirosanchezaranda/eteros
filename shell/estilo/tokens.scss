@@ -1,0 +1,78 @@
+// eterOS · tokens de diseño: la única fuente de valores visuales del shell.
+// Referencia: página v2 del lienzo "eterOS · interfaz" (ver CONTEXT.md, "Identidad visual").
+// Ningún componente usa colores, tamaños o radios sueltos: todo sale de acá.
+
+// --- Paleta principal -------------------------------------------------------
+$naranja: #FF5A00;   // acción. Texto encima: siempre $vacio (6,3:1).
+$lavanda: #C6A6FF;   // todo lo que hace la IA
+$lima: #D8FF3B;      // destaque
+$cobalto: #2E3BFF;   // apoyo (íconos de red, enlaces)
+$hueso: #F7F4EE;     // fondo claro
+$vacio: #0B0B0B;     // fondo oscuro
+
+// --- Soporte ----------------------------------------------------------------
+$lavanda-suave: #E9E3FF;
+$celeste-suave: #D7E8FF;
+$durazno: #F2D6C8;
+$niebla: #D0D0D4;
+
+// --- Temas: la misma estructura en claro y oscuro ---------------------------
+$tema-claro: (
+  fondo: $hueso,
+  texto: $vacio,
+  texto-suave: #5E5E63,
+  superficie: rgba(255, 255, 255, 0.78),
+  superficie-solida: #FFFFFF,
+  linea: rgba(11, 11, 11, 0.08),
+  seleccion: $lavanda-suave,
+  forma-1: $naranja,
+  forma-2: $lavanda,
+);
+
+$tema-oscuro: (
+  fondo: $vacio,
+  texto: $hueso,
+  texto-suave: #A1A1A8,
+  superficie: rgba(24, 24, 27, 0.8),
+  superficie-solida: #18181B,
+  linea: rgba(255, 255, 255, 0.09),
+  seleccion: rgba(198, 166, 255, 0.22),
+  forma-1: #5B3BD6,
+  forma-2: rgba(198, 166, 255, 0.55),
+);
+
+// --- Tipografía -------------------------------------------------------------
+$fuente-interfaz: "Inter Tight", "Inter", sans-serif;
+$fuente-editorial: "Instrument Serif", serif;
+
+// Escala (tamaño / interlineado). H1 a H3 en editorial; el resto en interfaz.
+$h1: 88px;      $h1-alto: 92px;
+$h2: 56px;      $h2-alto: 60px;
+$h3: 40px;      $h3-alto: 44px;
+$h4: 28px;      $h4-alto: 32px;
+$h5: 20px;      $h5-alto: 24px;
+$cuerpo: 16px;  $cuerpo-alto: 24px;
+$detalle: 12px; $detalle-alto: 16px;
+
+// --- Espaciado (8 pt) -------------------------------------------------------
+$espacio-1: 4px;
+$espacio-2: 8px;
+$espacio-3: 16px;
+$espacio-4: 24px;
+$espacio-5: 32px;
+$espacio-6: 48px;
+
+// --- Radios -----------------------------------------------------------------
+$radio-chico: 12px;
+$radio-medio: 18px;
+$radio-grande: 22px;
+$radio-pastilla: 999px;
+
+// --- Tamaños mínimos ---------------------------------------------------------
+$toque-minimo: 44px; // botones y objetivos de clic
+
+// --- Movimiento -------------------------------------------------------------
+$movimiento-rapido: 200ms;
+$movimiento-normal: 300ms;
+$movimiento-lento: 400ms;
+$curva-salida: cubic-bezier(0.2, 0.8, 0.2, 1);

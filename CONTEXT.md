@@ -40,11 +40,16 @@ Distro Linux propia (imagen Fedora Atomic) con IA híbrida integrada al sistema 
 - Precios de referencia de diciembre de 2026 (verificar en la Console): Haiku 5.5, USD 0,10 / 0,50; Sonnet 5.5, USD 2 / 10, por millón de tokens de entrada / salida.
 
 ## Identidad visual
-- Fuente: Inter (licencia OFL). Íconos de apps: Papirus. Íconos del shell: Lucide.
-- Paleta: <!-- COMPLETAR: colores de eterCore o paleta propia de eterOS -->
-- Fondos de pantalla: propios o CC0.
-- macOS es referencia de comportamiento y proporciones (dock, barra, launcher, blur), no de assets.
-- Nunca en el repo ni en la ISO: fuentes SF, logo, íconos, fondos ni nombres de producto de Apple. "Inspirado en macOS" solo aparece como texto descriptivo en el README.
+Referencia viva: el lienzo "eterOS · interfaz", página v2 (privado de Ramiro: https://claude.ai/artifact/Hp2CzbxtmZKuN8SqvLv5jh). Tokens para el código: `shell/estilo/tokens.scss`.
+- Tipografía: Inter Tight para la interfaz e Instrument Serif para títulos y expresiones, las dos con licencia OFL. Neue Montreal y PP Editorial New fueron la referencia, pero sus versiones de prueba no se pueden redistribuir: nunca entran al repo, a la ISO ni a material público.
+- Paleta principal: Naranja `#FF5A00` (acción), Lavanda `#C6A6FF` (todo lo que hace la IA), Lima `#D8FF3B` (destaque), Cobalto `#2E3BFF` (apoyo), Hueso `#F7F4EE` (fondo claro), Vacío `#0B0B0B` (fondo oscuro). Soporte: `#E9E3FF`, `#D7E8FF`, `#F2D6C8`, `#D0D0D4`.
+- Texto sobre naranja siempre en negro (6,3:1); blanco sobre naranja da 3,1:1.
+- Espaciado de 8 pt (4, 8, 16, 24, 32, 48); grilla de 12 columnas con medianil de 24 px; radios 12 · 18 · 22 · pastilla; movimiento de 200 a 400 ms con salida suave.
+- Íconos: propios, de trazo (estilo Lucide). Íconos de apps: propios, sobre baldosas de la paleta.
+- Principios: sin dock tradicional (barra lateral y lanzador "Preguntá a eterAI"); espacios de trabajo y paneles antes que ventanas; la misma estructura en claro y oscuro; IA siempre bajo control del usuario (local o nube visible, confirmación antes de actuar, preferencias que se pueden ver y borrar).
+- Fondos: formas orgánicas propias (naranja y lavanda en claro; violeta en oscuro).
+- macOS es referencia de comportamiento y proporciones, no de assets.
+- Nunca en el repo ni en la ISO: fuentes SF, logo, íconos, fondos ni nombres de producto de Apple, ni logos de otras IA. "Inspirado en macOS" solo aparece como texto descriptivo en el README.
 
 ## Idioma
 Código y commits en inglés. Docs internas en español. README en inglés con resumen en español.
