@@ -48,11 +48,15 @@ Pasar a hardware real (al empezar la fase):
 - [ ] (Ramiro) Cuenta en la Claude Console, USD 10 de crédito y tope mensual configurado.
 - [ ] La VM sigue como laboratorio: todo cambio de imagen se prueba primero ahí.
 
-Shell:
-- [ ] `estilo/tokens.scss`, fuente Inter e íconos.
-- [ ] Barra superior transparente: espacios de trabajo, reloj, red, audio, batería e indicador de `eterd` (local o nube, gasto del mes).
-- [ ] Dock con blur: apps fijadas y abiertas.
-- [ ] Launcher (Super+Espacio): apps, archivos, "preguntale a eterOS" y resumir la selección.
+Shell (diseño de referencia: página v2 del lienzo, ver `CONTEXT.md`):
+- [x] `shell/estilo/tokens.scss` con paleta, temas claro y oscuro, tipografía, espaciado, radios y movimiento (2026-12-10, sacado del lienzo v2).
+- [ ] Fuentes Inter Tight e Instrument Serif en la imagen, con su licencia OFL. <!-- VERIFICAR: si Fedora las empaqueta; si no, archivos en image/system_files/usr/share/fonts/eteros/ -->
+- [ ] Barra superior: fecha y hora, red, audio, batería y botón del centro de control.
+- [ ] Barra lateral de espacios (apps, archivos, galería, medios, grabar, ajustes). Sin dock abajo.
+- [ ] Lanzador "Preguntá a eterAI" (Super+Espacio) con sugerencias según el contexto.
+- [ ] Inicio: fecha, reloj grande y "Seguí donde dejaste".
+- [ ] Centro de control con Wi-Fi, Bluetooth, modo enfoque, brillo, volumen y los controles de eterAI (nube sí o no, preguntar antes de enviar, gasto del mes).
+- [ ] Grilla de apps con búsqueda.
 - [ ] Diálogo de confirmación con preview, usable con teclado.
 - [ ] Notificaciones.
 
