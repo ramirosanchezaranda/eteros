@@ -19,7 +19,7 @@ Distro Linux propia (imagen Fedora Atomic) con IA híbrida integrada al sistema 
 
 ## Stack decidido
 - Repo: `github.com/ramirosanchezaranda/eteros` (público).
-- Imagen: Containerfile al estilo de `ublue-os/image-template`, base `ghcr.io/ublue-os/base-main:44` (Fedora 44), en variantes del mismo archivo: `vm` (Fase 0, sin NVIDIA, con VMware y SSH) y `nvidia` (desde la Fase 1). En la Fase 0 se construye en la VM; publicarla firmada en `ghcr.io/ramirosanchezaranda/` es opcional (ADR-0004).
+- Imagen: Containerfile al estilo de `ublue-os/image-template`, base `ghcr.io/ublue-os/base-main:44` (Fedora 44), en variantes del mismo archivo: `vm` (Fase 0, sin NVIDIA, con las guest additions de VirtualBox y SSH) y `nvidia` (desde la Fase 1). En la Fase 0 se construye en la VM; publicarla firmada en `ghcr.io/ramirosanchezaranda/` es opcional (ADR-0004).
 - Compositor: Hyprland 0.55 o más nuevo (config en Lua), desde el COPR `nett00n/hyprland`: Fedora 43 y 44 no lo traen. Login: greetd con tuigreet. Terminal: `foot`.
 - Shell: AGS/Astal + Gnim (TypeScript/JSX sobre GTK4). No es React: son widgets GTK con CSS de GTK. Diseño de referencia: página v2 del canvas «eterOS · interfaz» (ADR-0005).
 - Agente: `eterd`, servicio systemd de usuario en Python (asyncio, `uv`, `ruff`, `pytest`). Única API: D-Bus de sesión `com.etercore.Eter1`. Sin servidor HTTP.
@@ -30,7 +30,7 @@ Distro Linux propia (imagen Fedora Atomic) con IA híbrida integrada al sistema 
 - Plan B del shell: Quickshell (QML). La imagen y `eterd` no cambian porque el contrato es D-Bus.
 
 ## Hardware
-- Fase 0: VM de VMware Workstation Pro en Windows (UEFI, 4 núcleos, 8 GB de RAM, 100 GB de disco, 3D activado). Se trabaja dentro de ella por SSH. Sigue como laboratorio en las fases siguientes.
+- Fase 0: VM de VirtualBox en Windows (EFI, 4 núcleos, 8 GB de RAM, 100 GB de disco, VMSVGA con 3D, SSH por `localhost:2222`). Todo el laboratorio es software libre (ADR-0006). Se trabaja dentro de ella por SSH. Sigue como laboratorio en las fases siguientes.
 - Desde la Fase 1: PC Ryzen 5 5600X, 32 GB de RAM, RTX 3080 10 GB (puede pasar a RTX 5080 16 GB). eterOS vive en un disco dedicado y se elige desde el menú de arranque de la BIOS. <!-- COMPLETAR: qué disco -->
 - La notebook es el servidor casero: no se usa para eterOS.
 

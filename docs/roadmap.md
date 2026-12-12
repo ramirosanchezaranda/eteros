@@ -9,13 +9,13 @@ Repo e imagen:
 - [ ] (Ramiro) Repo público `eteros` en GitHub.
 - [ ] Resolver los VERIFICAR que bloquean esta fase (ver `docs/plan-inicial.md`, sección 5).
 - [ ] `image/`: `Containerfile` con `ARG VARIANT` (por ahora solo `vm`), `build.sh`, `system_files/` y `variantes/vm/`, adaptados de `ublue-os/image-template` respetando su licencia.
-- [ ] Paquetes de la variante `vm`: Hyprland, greetd con tuigreet, `foot`, Ollama, gnome-keyring, open-vm-tools y openssh-server habilitado. También git, python3 y podman si la base no los trae.
+- [ ] Paquetes de la variante `vm`: Hyprland, greetd con tuigreet, `foot`, Ollama, gnome-keyring, las guest additions de VirtualBox, open-vm-tools y openssh-server habilitado. También git, python3 y podman si la base no los trae.
 - [ ] Config por defecto de Hyprland para la VM: cursor por software y `foot` al iniciar la sesión.
 - [ ] Ollama como servicio del sistema en 127.0.0.1, con los modelos en `/var/lib/ollama`.
 
 Ciclo local, sin esperar a CI:
 - [ ] `sudo podman build --build-arg VARIANT=vm -f image/Containerfile -t localhost/eteros-vm:dev .` y `bootc container lint` sin errores.
-- [ ] (Ramiro) Snapshot de VMware "antes-del-switch".
+- [ ] (Ramiro) Instantánea de VirtualBox "antes-del-switch".
 - [ ] `sudo bootc switch --transport containers-storage localhost/eteros-vm:dev`, reinicio e `image-probar`. <!-- VERIFICAR: sintaxis exacta en la doc de bootc -->
 - [ ] `bootc rollback` probado: vuelve a Silverblue y de nuevo a eterOS.
 
@@ -35,7 +35,7 @@ Opcional, cuando quieras publicar la imagen (ADR-0004):
 
 **Cierre (con evidencia en `image/pruebas/resultados/`; guía paso a paso en `docs/fase-0-vm.md`):**
 1. `bootc status` muestra `localhost/eteros-vm:dev` como imagen en uso.
-2. Login por greetd y sesión de Hyprland con `foot` abierta. Si VMware no levanta Hyprland después de dos intentos documentados, se anota y este punto pasa a la Fase 1; el resto del cierre se prueba por SSH.
+2. Login por greetd y sesión de Hyprland con `foot` abierta. Si VirtualBox no levanta Hyprland después de dos intentos documentados, se anota y este punto pasa a la Fase 1; el resto del cierre se prueba por SSH.
 3. `eteros preguntar "hola"` responde con el modelo local, y `busctl --user call com.etercore.Eter1 /com/etercore/Eter1 com.etercore.Eter1 Status` devuelve el estado.
 4. Rollback probado de ida y de vuelta.
 5. CI de tests de `eterd` en verde.

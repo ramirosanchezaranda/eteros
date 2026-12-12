@@ -12,7 +12,7 @@ Cada punto lleva evidencia: el comando con su salida resumida, o una captura. El
 - [ ] `bootc status` muestra la imagen esperada y una de rollback.
 - [ ] Hay red: `ping -c1 fedoraproject.org`.
 - [ ] `journalctl -b -p err` sin errores nuevos respecto de la imagen anterior.
-- [ ] (variante `vm`) Entra por SSH desde Windows y `systemctl is-active vmtoolsd` devuelve `active`.
+- [ ] (variante `vm`) Entra por SSH desde Windows (`ssh -p 2222 usuario@localhost`) y `systemctl is-active vboxservice` devuelve `active` (en VMware, `vmtoolsd`).
 - [ ] (variante `nvidia`) `nvidia-smi` muestra la GPU.
 
 ## IA local

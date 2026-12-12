@@ -50,7 +50,10 @@ chequear "Modelo local descargado" bash -c 'eteros estado | grep -q "Modelo desc
 chequear "eterd responde una pregunta" timeout 300 eteros preguntar "Respondé solo con la palabra: hola"
 
 if [[ "${VARIANTE}" == "eteros-vm" ]]; then
-    chequear "(vm) vmtoolsd activo" systemctl is-active --quiet vmtoolsd
+    case "$(systemd-detect-virt 2>/dev/null)" in
+        oracle) chequear "(vm) vboxservice activo (VirtualBox)" systemctl is-active --quiet vboxservice ;;
+        vmware) chequear "(vm) vmtoolsd activo (VMware)" systemctl is-active --quiet vmtoolsd ;;
+    esac
     chequear "(vm) sshd activo" systemctl is-active --quiet sshd
 fi
 

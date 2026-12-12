@@ -1,3 +1,4 @@
-# Variante vm: la VM de pruebas en VMware.
-open-vm-tools            # integración con VMware (apagado prolijo, hora, red)
+# Variante vm: la VM de pruebas (VirtualBox; también sirve en VMware).
+virtualbox-guest-additions  # integración con VirtualBox; vboxservice solo arranca dentro de VirtualBox
+open-vm-tools            # integración con VMware; vmtoolsd solo arranca dentro de VMware
 openssh-server           # se trabaja en la VM por SSH desde Windows

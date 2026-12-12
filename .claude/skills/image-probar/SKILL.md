@@ -9,7 +9,7 @@ description: Prueba una imagen nueva de eterOS en la VM de pruebas o en el disco
 Leé `image/CLAUDE.md` y `image/pruebas/checklist-humo.md`. Con `bootc status`, anotá la imagen actual y la de rollback.
 
 ## Pasos
-1. Anotá el digest actual para poder volver. En la VM, pedile a Ramiro un snapshot de VMware antes de seguir.
+1. Anotá el digest actual para poder volver. En la VM, pedile a Ramiro una instantánea de VirtualBox antes de seguir.
 2. Actualizá. Imagen local de la VM: `sudo bootc switch --transport containers-storage localhost/eteros-vm:dev`. Imagen publicada: `sudo bootc upgrade` (la misma) o `sudo bootc switch ghcr.io/<usuario>/<imagen>:<tag>`. Todos piden permiso.
 3. El reinicio corta tu sesión: avisale a Ramiro que reinicie, que vuelva a entrar por SSH y te diga "seguí con image-probar". Antes, dejá anotado en el reporte en qué paso quedaste.
 4. Después del reinicio, recorré el checklist de humo punto por punto y guardá la evidencia.

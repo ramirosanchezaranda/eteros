@@ -1,6 +1,6 @@
 # Fase 0 en la VM: guía paso a paso
 
-Al final de esta guía tenés eterOS corriendo en una máquina virtual de VMware: arranca con su propio login, abre Hyprland y el agente `eterd` responde preguntas con un modelo local, sin internet ni nube. No se toca ningún disco de la PC.
+Al final de esta guía tenés eterOS corriendo en una máquina virtual de VirtualBox: arranca con su propio login, abre Hyprland y el agente `eterd` responde preguntas con un modelo local, sin internet ni nube. No se toca ningún disco de la PC.
 
 Tiempo estimado: 1 hora para la VM, 15 a 30 minutos para la primera build y 15 minutos de pruebas.
 
@@ -10,30 +10,35 @@ Si algo falla, pegame la salida del comando (las últimas 40 líneas alcanzan) y
 
 ## 1. Preparar la VM (una sola vez)
 
-1. **Instalá VMware Workstation Pro** en Windows. Es gratis; la descarga pide una cuenta de Broadcom.
+1. **VirtualBox** en Windows: ya lo tenés. Es software libre (GPLv3); el "Extension Pack" no hace falta.
 2. **Bajá la ISO de Fedora Silverblue 44** desde la página oficial de Fedora. Silverblue es la base desde la que se "salta" a eterOS.
-3. **Creá la VM** (File → New Virtual Machine → Custom):
-   - Sistema invitado: Linux, Fedora 64-bit.
-   - Firmware: **UEFI**, con Secure Boot **apagado** (VM Settings → Options → Advanced).
-   - 4 núcleos, 8 GB de RAM, disco de 100 GB (no hace falta reservarlo entero).
-   - Red: **NAT**.
-   - Display: **"Accelerate 3D graphics" activado** y la memoria gráfica al máximo. Sin esto, Hyprland no arranca.
-4. **Instalá Silverblue.** El teclado que elijas acá es el que va a usar eterOS. Creá tu usuario como administrador.
-5. **Actualizá:** abrí una terminal en la VM y corré `sudo rpm-ostree upgrade`; después, `systemctl reboot`.
-6. **Habilitá SSH** en la VM: `sudo systemctl enable --now sshd`. Anotá la IP con `ip -4 addr` (la de `ens…`, algo como `192.168.x.x`).
-7. **Tu clave SSH**, desde PowerShell en Windows:
+3. **Creá la VM** con el botón **Nueva**:
+   - Nombre: `eteros-lab`. Imagen ISO: la de Silverblue. Tipo: Linux; versión: Fedora (64-bit).
+   - Marcá **"Omitir instalación desatendida"**: la instalación automática de VirtualBox no sirve para Silverblue.
+   - Hardware: 8192 MB de memoria, 4 procesadores y **"Habilitar EFI"** marcado.
+   - Disco: 100 GB, VDI, sin reservarlo entero.
+4. **Ajustes antes del primer arranque**, con el botón **Configuración**:
+   - **Sistema → Placa base:** EFI habilitado y **Secure Boot apagado**.
+   - **Pantalla:** controlador gráfico **VMSVGA**, **"Habilitar aceleración 3D"** marcado y la memoria de video al máximo. Sin esto, Hyprland no arranca.
+   - **Red → Adaptador 1:** NAT. En **Avanzado → Reenvío de puertos**, sumá una regla: nombre `ssh`, protocolo TCP, IP anfitrión `127.0.0.1`, puerto anfitrión `2222`, IP invitado vacía, puerto invitado `22`. Así entrás desde Windows con `ssh -p 2222 usuario@localhost`.
+5. **Instalá Silverblue.** El teclado que elijas acá es el que va a usar eterOS. Creá tu usuario como administrador. Si al reiniciar vuelve a aparecer el instalador, apagá la VM y sacá la ISO en **Configuración → Almacenamiento**.
+6. **Actualizá:** abrí una terminal en la VM y corré `sudo rpm-ostree upgrade`; después, `systemctl reboot`.
+7. **Habilitá SSH** en la VM: `sudo systemctl enable --now sshd`.
+8. **Tu clave SSH**, desde PowerShell en Windows:
    ```powershell
    # Solo si todavía no tenés una clave:
    ssh-keygen -t ed25519
-   # Copiarla a la VM (cambiá usuario e IP):
-   type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh usuario@IP "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+   # Copiarla a la VM (cambiá "usuario" por el tuyo):
+   type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh -p 2222 usuario@localhost "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
    ```
-   Probá entrar: `ssh usuario@IP`. No tendría que pedirte contraseña.
-8. **Snapshot en VMware:** VM → Snapshot → Take Snapshot, con el nombre `base-limpia`.
+   Probá entrar: `ssh -p 2222 usuario@localhost`. No tendría que pedirte contraseña.
+9. **Instantánea:** en VirtualBox, en el menú de la máquina, **Instantáneas → Tomar**, con el nombre `base-limpia`.
+
+Si en la ventana de la VM aparece una tortuga verde abajo a la derecha, VirtualBox está corriendo sobre Hyper-V (lo activan WSL2, Docker Desktop o la "Plataforma de máquina virtual" de Windows). Funciona, pero más lento.
 
 ## 2. Bajar el repo y construir la imagen
 
-Todo esto va por SSH (`ssh usuario@IP`):
+Todo esto va por SSH (`ssh -p 2222 usuario@localhost`):
 
 ```bash
 mkdir -p ~/dev && cd ~/dev
@@ -48,7 +53,7 @@ sudo podman build --build-arg VARIANT=vm -f image/Containerfile -t localhost/ete
 
 ## 3. Instalar eterOS en la VM
 
-1. **Snapshot en VMware** con el nombre `antes-del-switch`.
+1. **Instantánea en VirtualBox** con el nombre `antes-del-switch`.
 2. Por SSH:
    ```bash
    sudo bootc switch --transport containers-storage localhost/eteros-vm:dev
@@ -58,14 +63,14 @@ sudo podman build --build-arg VARIANT=vm -f image/Containerfile -t localhost/ete
 
 ## 4. Probar
 
-### En la ventana de VMware
+### En la ventana de la VM
 - Tiene que aparecer el login de eterOS (pantalla de texto con el saludo "eterOS"). Entrá con tu usuario.
 - Se abre Hyprland con una terminal. Atajos: `SUPER+Enter` abre otra terminal, `SUPER+Q` cierra la ventana, `SUPER+1…5` cambia de escritorio, `SUPER+SHIFT+E` sale.
 - Escribí `ñ`, acentos y símbolos en la terminal para confirmar el teclado.
-- Sacá una captura (con la herramienta de Windows) para el reporte.
+- Sacá una captura para el reporte (con la herramienta de recortes de Windows, o con `Host+E` en VirtualBox).
 
 ### Por SSH
-Volvé a entrar (`ssh usuario@IP`) y corré:
+Volvé a entrar (`ssh -p 2222 usuario@localhost`) y corré:
 
 ```bash
 cd ~/dev/eteros
@@ -98,7 +103,7 @@ Si los dos arranques funcionan, el rollback queda probado.
   sudo bootc switch --transport containers-storage localhost/eteros-vm:dev
   systemctl reboot
   ```
-  Antes de reiniciar, sacá un snapshot si el cambio es grande.
+  Antes de reiniciar, sacá una instantánea si el cambio es grande.
 - **Cambio solo en `eterd`** (ciclo rápido, sin reconstruir la imagen). Hace falta `uv`: `curl -LsSf https://astral.sh/uv/install.sh | sh`.
   ```bash
   systemctl --user stop eterd
@@ -112,11 +117,12 @@ Si los dos arranques funcionan, el rollback queda probado.
 |---|---|
 | La build corta con `No match for argument: <paquete>` | Ese paquete no existe en Fedora 44 con ese nombre. Pasame el nombre y lo cambio. |
 | La build corta al bajar el `.repo` del COPR | Puede ser un corte momentáneo de COPR: reintentá. Si sigue, pasame el error. |
-| Pantalla negra o vuelve al login después de entrar | Entrá por SSH (o con `Ctrl+Alt+F3` en la VM) y pasame: `journalctl -b -u greetd --no-pager \| tail -40` y `cat $XDG_RUNTIME_DIR/hypr/*/hyprland.log \| tail -60`. Revisá que "Accelerate 3D graphics" esté activado. |
+| Pantalla negra o vuelve al login después de entrar | Entrá por SSH (o con `Host+F3` en VirtualBox, que por defecto es Ctrl derecho + F3) y pasame: `journalctl -b -u greetd --no-pager \| tail -40` y `cat $XDG_RUNTIME_DIR/hypr/*/hyprland.log \| tail -60`. Revisá que en **Configuración → Pantalla** estén el controlador VMSVGA y "Habilitar aceleración 3D". |
 | Hyprland arranca con un cartel de error de configuración | Pasame `Hyprland --version` y el texto del cartel. La config es Lua y necesita Hyprland 0.55 o más nuevo. |
 | El teclado escribe mal | `localectl status` muestra la distribución del sistema. Para cambiarla: `sudo localectl set-x11-keymap latam` (o `es`, `us`) y salir y entrar de nuevo. |
 | `eteros estado` dice "Ollama disponible: no" | `systemctl status eteros-ollama` y `journalctl -b -u eteros-ollama --no-pager \| tail -40`. |
 | `eteros` dice que eterd no responde | `systemctl --user status eterd` y `journalctl --user -b -u eterd --no-pager \| tail -40`. |
-| No hay ni pantalla ni SSH | Volvé al snapshot `antes-del-switch` en VMware. |
+| `ssh: connect to host localhost port 2222` falla | Revisá la regla de reenvío de puertos (paso 1.4) y que `sshd` esté activo en la VM. |
+| No hay ni pantalla ni SSH | Volvé a la instantánea `antes-del-switch` en VirtualBox. |
 
-Si Hyprland no levanta en VMware después de dos intentos, se anota en el reporte y esa prueba pasa a la Fase 1, en el disco de la PC. El resto de la Fase 0 se cierra igual por SSH.
+Si Hyprland no levanta en VirtualBox después de dos intentos, se anota en el reporte y esa prueba pasa a la Fase 1, en el disco de la PC. El resto de la Fase 0 se cierra igual por SSH.

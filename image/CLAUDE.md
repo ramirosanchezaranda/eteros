@@ -6,7 +6,7 @@ La imagen del SO: base Universal Blue, paquetes, configuración por defecto y se
 - `Containerfile`: parte de `BASE_IMAGE` (por defecto `ghcr.io/ublue-os/base-main:44`), corre `build.sh` con `ARG VARIANT` y termina con `bootc container lint`. El contexto de build es la raíz del repo.
 - `build.sh`: agrega el COPR de Hyprland, instala paquetes, copia archivos, instala `eterd` en `/usr/lib/eterd/venv`, habilita servicios y aplica la variante.
 - `paquetes.txt`: paquetes de todas las variantes, uno por línea, con su porqué.
-- `variantes/<variante>/`: `paquetes.txt`, `post.sh` (servicios propios) y `system_files/`. `vm`: VMware, SSH y cursor por software.
+- `variantes/<variante>/`: `paquetes.txt`, `post.sh` (servicios propios) y `system_files/`. `vm`: guest additions de VirtualBox (y open-vm-tools para VMware), SSH y cursor por software.
 - `system_files/`: se copia sobre `/`. Config de Hyprland (`/usr/share/eteros/hypr/`), login (`/etc/greetd/`), `eteros-sesion`, `eteros-ollama.service`, `eterd.service` y la activación D-Bus.
 - `pruebas/checklist-humo.md`: lo que se revisa en cada imagen nueva.
 - `pruebas/resultados/`: un reporte por prueba.
@@ -24,7 +24,7 @@ La imagen del SO: base Universal Blue, paquetes, configuración por defecto y se
 - Cada paquete nuevo lleva su porqué en `paquetes.txt` y en el commit. Si viene de un COPR, también cuál y por qué; el COPR no queda habilitado en la imagen final.
 - Usuarios de sistema: con `sysusers.d` o `DynamicUser=`, nunca con `useradd` en el build.
 - Ciclo en la VM: `sudo podman build` y `sudo bootc switch --transport containers-storage` (ver `docs/fase-0-vm.md`).
-- Antes de cada `bootc switch` en la VM, Ramiro saca un snapshot de VMware.
+- Antes de cada `bootc switch` en la VM, Ramiro saca una instantánea de VirtualBox.
 - Lo que sirve para todas las variantes va en `system_files/`; lo de una sola, en `variantes/<variante>/`.
 - Hyprland usa configuración en Lua (0.55 o más nueva). Si el paquete trae una versión anterior, la config no carga.
 - Hyprland con NVIDIA: seguí la página de NVIDIA de la wiki de Hyprland para la versión instalada.

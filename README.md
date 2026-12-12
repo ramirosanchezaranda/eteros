@@ -2,9 +2,9 @@
 
 A Linux distribution with an AI agent built into the system. Image-based (Fedora Atomic / bootc), with its own shell on Hyprland and a system agent (`eterd`) that routes requests between a local model (Ollama) and the cloud, behind explicit permissions, confirmations and an audit log.
 
-> **Status: Phase 0 (lab).** The image builds and boots in a VMware test VM. The agent answers over D-Bus with a local model. No shell, tools or cloud yet. See the [roadmap](docs/roadmap.md).
+> **Status: Phase 0 (lab).** The image and the agent are written; the agent passes its tests against a simulated Ollama. Next: building and booting the image in a VirtualBox test VM. No shell, tools or cloud yet. See the [roadmap](docs/roadmap.md).
 
-*Resumen en español: eterOS es una distro Linux con un agente de IA integrado al sistema. Hoy está en la Fase 0: la imagen se construye y arranca en una VM de pruebas, y el agente responde por D-Bus con un modelo local. Guía: [docs/fase-0-vm.md](docs/fase-0-vm.md).*
+*Resumen en español: eterOS es una distro Linux con un agente de IA integrado al sistema. Hoy está en la Fase 0: la imagen y el agente están escritos, y lo que sigue es construirla y probarla en una VM de VirtualBox. Guía: [docs/fase-0-vm.md](docs/fase-0-vm.md).*
 
 ## Architecture
 

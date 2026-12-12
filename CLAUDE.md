@@ -25,7 +25,7 @@ Skills de la cuenta que se usan acá: `etercore-stack` (convenciones de TS y Pyt
 
 ## Entorno
 
-- Fase 0: dentro de la VM de pruebas (VMware, por SSH desde Windows), con el repo en `~/dev/eteros`. La imagen se construye y se prueba ahí mismo (`docs/fase-0-vm.md`); el CI solo corre los tests de `eterd` (ADR-0004).
+- Fase 0: dentro de la VM de pruebas (VirtualBox, por SSH desde Windows), con el repo en `~/dev/eteros`. La imagen se construye y se prueba ahí mismo (`docs/fase-0-vm.md`); el CI solo corre los tests de `eterd` (ADR-0004).
 - Desde la Fase 1: también en el disco dedicado de la PC (GPU real). La VM sigue como laboratorio: todo cambio de imagen se prueba primero ahí.
 - Comandos que tocan el sistema (`sudo`, `bootc`, `rpm-ostree`) y los push siempre piden permiso. Antes de un `bootc switch` en la VM, Ramiro saca un snapshot.
 - Un reinicio corta la sesión: Ramiro reinicia, vuelve a entrar y dice por dónde seguir.

@@ -3,7 +3,7 @@
 
 # Sesión gráfica
 hyprland                 # compositor (COPR nett00n/hyprland)
-mesa-dri-drivers         # drivers 3D de Mesa (en la VM: vmwgfx)
+mesa-dri-drivers         # drivers 3D de Mesa (en la VM: vmwgfx, el de VMSVGA de VirtualBox y de VMware)
 greetd                   # pantalla de login
 tuigreet                 # interfaz del login, en modo texto
 foot                     # terminal por defecto; dibuja por CPU

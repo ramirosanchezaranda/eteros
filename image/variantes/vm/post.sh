@@ -4,3 +4,4 @@ set -euo pipefail
 
 systemctl enable sshd.service
 systemctl enable vmtoolsd.service
+systemctl enable vboxservice.service
