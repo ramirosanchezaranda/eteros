@@ -1,6 +1,6 @@
 # eterOS · oficina del proyecto
 
-Distro Linux (Fedora Atomic) con IA híbrida integrada y un shell propio inspirado en macOS. Proyecto de portfolio y sistema de uso diario de Ramiro (eterCore).
+Distro Linux (Fedora Atomic) con IA híbrida integrada y un shell propio, cálido y editorial. Proyecto de portfolio y sistema de uso diario de Ramiro (eterCore).
 Respondé en español rioplatense, directo. Si un pedido no encaja en ningún área, preguntá antes de crear carpetas.
 
 ## Cómo trabajar acá
@@ -8,7 +8,7 @@ Respondé en español rioplatense, directo. Si un pedido no encaja en ningún á
 1. Buscá el área del pedido en el mapa.
 2. Antes de tocar nada, leé el `CLAUDE.md` de esa carpeta.
 3. Si hay una skill para la tarea, usala.
-4. Para stack, presupuesto, hardware e identidad visual, leé `CONTEXT.md`. Para el diseño técnico, `docs/arquitectura.md`. Para lo que sigue, `docs/roadmap.md`. No inventes datos: si falta uno, preguntá.
+4. Para stack, presupuesto, hardware e identidad visual, leé `CONTEXT.md`. Para el diseño de la interfaz, `shell/capturas/referencia/README.md`. Para el diseño técnico, `docs/arquitectura.md`. Para lo que sigue, `docs/roadmap.md`. No inventes datos: si falta uno, preguntá.
 5. Trabajá por fases: no adelantes trabajo de una fase posterior sin que Ramiro lo pida.
 
 ## Mapa de áreas
@@ -16,7 +16,7 @@ Respondé en español rioplatense, directo. Si un pedido no encaja en ningún á
 | Si el pedido es sobre… | Carpeta | Skills |
 |---|---|---|
 | Paquetes, servicios, config del sistema, build, ISO, versiones | `image/` | `image-cambio`, `image-probar`, `image-release` |
-| Barra, dock, launcher, confirmaciones, notificaciones, estilo visual | `shell/` | `shell-componente` |
+| Barra superior, Espacios, barra de eterAI, Apps, confirmaciones, notificaciones, estilo visual | `shell/` | `shell-componente` |
 | El agente: ruteo local o nube, modelos, costos, auditoría, API D-Bus | `eterd/` | `eterd-evaluar` |
 | Lo que el agente puede hacer: archivos, ajustes, apps, comandos | `mcp/` | `mcp-herramienta` |
 | Arquitectura, decisiones (ADR), roadmap, README, demo | `docs/` | — |

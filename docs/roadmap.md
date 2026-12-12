@@ -48,11 +48,12 @@ Pasar a hardware real (al empezar la fase):
 - [ ] (Ramiro) Cuenta en la Claude Console, USD 10 de crédito y tope mensual configurado.
 - [ ] La VM sigue como laboratorio: todo cambio de imagen se prueba primero ahí.
 
-Shell:
-- [ ] `estilo/tokens.scss`, fuente Inter e íconos.
-- [ ] Barra superior transparente: espacios de trabajo, reloj, red, audio, batería e indicador de `eterd` (local o nube, gasto del mes).
-- [ ] Dock con blur: apps fijadas y abiertas.
-- [ ] Launcher (Super+Espacio): apps, archivos, "preguntale a eterOS" y resumir la selección.
+Shell (diseño en `shell/capturas/referencia/README.md`, ADR-0005):
+- [ ] `estilo/tokens.scss` con los temas claro y oscuro, fuentes Inter Tight e Instrument Serif en la imagen, e íconos. <!-- VERIFICAR: si Fedora empaqueta las dos fuentes; si no, se copian de google/fonts (OFL) -->
+- [ ] Barra superior transparente: fecha y hora, red, audio, batería, búsqueda, acceso al centro de control e indicador de `eterd` (local o nube, gasto del mes).
+- [ ] Espacios: barra lateral izquierda con blur, con apps fijadas y abiertas.
+- [ ] Barra de eterAI (Super+Espacio): pastilla abajo al centro con sugerencias; abre apps, busca archivos, pregunta y resume la selección.
+- [ ] Apps: lanzador en grilla con búsqueda.
 - [ ] Diálogo de confirmación con preview, usable con teclado.
 - [ ] Notificaciones.
 
@@ -75,21 +76,24 @@ Calidad y portfolio:
 - [ ] ISO con bootc-image-builder (`build-iso.yml`), probada en una VM hasta el login y alojada fuera de GitHub. <!-- COMPLETAR: dónde -->
 - [ ] README (inglés con resumen en español), `docs/demo/guion.md` y video de 2 minutos.
 
-**Cierre:** el video muestra arranque → launcher → "ordená mis descargas por tipo" con confirmación y preview → una pregunta que escala a Claude con el aviso → la línea en la auditoría.
+**Cierre:** el video muestra arranque → barra de eterAI → "ordená mis descargas por tipo" con confirmación y preview → una pregunta que escala a Claude con el aviso → la línea en la auditoría.
 
 ## Fase 2 · v1 (3 a 4 meses)
 - [ ] Búsqueda semántica de archivos: indexador con inotify, embeddings locales por Ollama y SQLite con extensión vectorial.
 - [ ] Voz: whisper.cpp y Piper, con push-to-talk.
-- [ ] Centro de control (red, audio, brillo, Bluetooth).
+- [ ] Centro de control según el diseño: Wi-Fi, Bluetooth, modo enfoque, brillo, volumen y la tarjeta de eterAI (local o nube, preguntar antes de enviar, micrófono, gasto del mes).
+- [ ] Pantalla de Inicio (reloj, barra de eterAI y "Seguí donde dejaste") y paneles del escritorio (clima, música, tareas de hoy).
 - [ ] Control de apps por accesibilidad (AT-SPI) con `computer-use-linux`, sin su herramienta de shell.
 - [ ] Sandbox fuerte: usuario separado o bubblewrap.
-- [ ] Área `apps/` (Tauri + React): Asistente, Ajustes de IA y Onboarding. Crear con `/oficina-ia` en modo agregar.
+- [ ] Área `apps/` (Tauri + React): eterAI (conversaciones, archivos de contexto, local o nube), Ajustes de IA y Onboarding. Crear con `/oficina-ia` en modo agregar.
+- [ ] Archivos con el panel de eterAI: decidir con un ADR si es un gestor propio o uno existente con un panel.
+- [ ] Memoria de eterAI ("Preferencias que aprendió", con ver y borrar): ADR de privacidad antes de codear.
 - [ ] Greeter propio.
 - [ ] Prueba de arranque en QEMU dentro de CI.
 - [ ] `docs/modelo-de-amenazas.md`.
 
 ## Fase 3 · Pulido (continuo)
-- [ ] Temas claro y oscuro, accesibilidad, onboarding.
+- [ ] Accesibilidad y onboarding.
 - [ ] Landing en Next.js con capturas y GIFs.
 - [ ] Post técnico: "Cómo diseñé los permisos de un agente de sistema".
 

@@ -1,6 +1,6 @@
 # eterOS
 
-A Linux distribution with an AI agent built into the system. Image-based (Fedora Atomic / bootc), with its own macOS-inspired shell on Hyprland and a system agent (`eterd`) that routes requests between a local model (Ollama) and the cloud, behind explicit permissions, confirmations and an audit log.
+A Linux distribution with an AI agent built into the system. Image-based (Fedora Atomic / bootc), with its own shell on Hyprland and a system agent (`eterd`) that routes requests between a local model (Ollama) and the cloud, behind explicit permissions, confirmations and an audit log.
 
 > **Status: Phase 0 (lab).** The image builds and boots in a VMware test VM. The agent answers over D-Bus with a local model. No shell, tools or cloud yet. See the [roadmap](docs/roadmap.md).
 
@@ -9,7 +9,7 @@ A Linux distribution with an AI agent built into the system. Image-based (Fedora
 ## Architecture
 
 ```
-[Shell (AGS, phase 1): bar · dock · launcher · confirmations]
+[Shell (AGS, phase 1): top bar · Spaces · eterAI bar · confirmations]
         │  D-Bus session bus: com.etercore.Eter1
 [eterd: systemd user service, Python]
    ├─ Router: Ollama (127.0.0.1) ⇄ Claude API (phase 1)

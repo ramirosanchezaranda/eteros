@@ -15,7 +15,7 @@ Leé `mcp/CLAUDE.md`, `mcp/riesgos.toml` y la parte "Seguridad" de `docs/arquite
 4. Implementala en el servidor que corresponde (`mcp/sistema/` si va por D-Bus). Si necesita root, la regla de polkit va en la imagen: seguí `image-cambio`.
 5. Registrala en `mcp/riesgos.toml`. Si necesita un modelo más capaz, ajustá `eterd/config/eterd.toml`.
 6. Sumá 2 o 3 casos que la usen en `eterd/evals/`.
-7. Probala desde el launcher: tiene que aparecer el diálogo que corresponde a su clase y la línea en la auditoría.
+7. Probala desde la barra de eterAI: tiene que aparecer el diálogo que corresponde a su clase y la línea en la auditoría.
 
 ## Resultado
 Herramienta con clase de riesgo, tests en verde, casos de evaluación y una línea en `image/pruebas/checklist-humo.md`.

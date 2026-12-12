@@ -3,7 +3,7 @@
 ## Capas
 
 ```
-[Shell (AGS): barra · dock · launcher · confirmación · notificaciones]
+[Shell (AGS): barra superior · Espacios · barra de eterAI · Apps · confirmación · notificaciones]
         │  D-Bus de sesión: com.etercore.Eter1
 [eterd: servicio systemd de usuario, Python]
    ├─ Router: Ollama (127.0.0.1) ⇄ Claude API
@@ -14,6 +14,8 @@
 ```
 
 El shell no importa código de `eterd/` ni al revés: el único contrato es la API D-Bus. Cualquier cliente futuro (apps Tauri, un bot) habla con `eterd` por el mismo camino.
+
+En la interfaz, el asistente se llama eterAI: es la cara de `eterd` para el usuario.
 
 ## API D-Bus (propuesta inicial, ADR-0002)
 
@@ -39,7 +41,7 @@ Una confirmación sin respuesta en 60 segundos cuenta como rechazo.
 
 ## Ruteo (MVP)
 
-1. **Siempre local:** clasificar la intención, autocompletar el launcher, resumir texto seleccionado, búsqueda de archivos, comandos simples de sistema y todo lo que toque carpetas privadas.
+1. **Siempre local:** clasificar la intención, autocompletar la barra de eterAI, resumir texto seleccionado, búsqueda de archivos, comandos simples de sistema y todo lo que toque carpetas privadas.
 2. **Haiku 5.5:** tareas cortas donde el modelo local devolvió una llamada a herramienta inválida.
 3. **Sonnet 5.5:** planes de más de 2 o 3 herramientas, código, textos largos o pedido explícito (prefijo `/nube`).
 4. La escalada a la nube siempre emite `CloudNotice`. Si la config dice "preguntar antes", espera confirmación.
